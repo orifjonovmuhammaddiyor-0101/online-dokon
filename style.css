@@ -1,0 +1,463 @@
+/* ===== Ranglar va o'lchamlar bir joyda (o'zgaruvchilar) ===== */
+:root {
+  --cherry: #d81b4a;
+  --cherry-toq: #a30f37;
+  --cherry-ochiq: #ffe4ea;
+  --fon: #fff5f7;
+  --oq: #ffffff;
+  --matn: #2a1520;
+  --kul: #7c6670;
+  --chiziq: #f2d5dd;
+  --soya: 0 6px 18px rgba(216, 27, 74, 0.12);
+  --radius: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* hidden atributi bilan yashirilgan element rostdan ham ko'rinmasin */
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, "Segoe UI", sans-serif;
+  background: var(--fon);
+  color: var(--matn);
+  line-height: 1.5;
+}
+
+.yashirin {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+/* ===== Yuqori qism ===== */
+.bosh {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--oq);
+  border-bottom: 2px solid var(--cherry-ochiq);
+  box-shadow: var(--soya);
+}
+
+.logo {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--cherry);
+  text-decoration: none;
+}
+
+.menyu {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.menyu-tugma,
+.kat-tugma {
+  padding: 8px 14px;
+  font-size: 0.95rem;
+  border: 2px solid var(--chiziq);
+  border-radius: 999px;
+  background: var(--oq);
+  color: var(--matn);
+  cursor: pointer;
+}
+
+.menyu-tugma.faol,
+.kat-tugma.faol {
+  background: var(--cherry);
+  border-color: var(--cherry);
+  color: var(--oq);
+}
+
+.savat-tugma {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 16px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--oq);
+  background: var(--cherry-toq);
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.belgi {
+  min-width: 22px;
+  padding: 0 6px;
+  font-size: 0.8rem;
+  line-height: 22px;
+  text-align: center;
+  color: var(--cherry-toq);
+  background: var(--oq);
+  border-radius: 999px;
+}
+
+/* ===== Asosiy qism ===== */
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 16px 60px;
+}
+
+h1 {
+  font-size: 1.5rem;
+  margin: 0 0 16px;
+}
+
+.qidiruv {
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 1rem;
+  border: 2px solid var(--chiziq);
+  border-radius: var(--radius);
+  background: var(--oq);
+  color: var(--matn);
+}
+
+.qidiruv:focus {
+  outline: none;
+  border-color: var(--cherry);
+}
+
+.kategoriyalar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 22px;
+}
+
+/* ===== Mahsulot kartochkalari ===== */
+.mahsulotlar {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 16px;
+}
+
+.karta {
+  display: flex;
+  flex-direction: column;
+  padding: 14px;
+  background: var(--oq);
+  border: 1px solid var(--chiziq);
+  border-radius: var(--radius);
+  box-shadow: var(--soya);
+  transition: transform 0.15s ease;
+}
+
+.karta:hover {
+  transform: translateY(-3px);
+}
+
+.karta-rasm {
+  display: grid;
+  place-items: center;
+  height: 130px;
+  margin-bottom: 10px;
+  overflow: hidden;
+  font-size: 3.4rem;
+  line-height: 1;
+  background: var(--cherry-ochiq);
+  border-radius: 10px;
+}
+
+/* Mahsulot rasmi (img) kartochka ichiga to'liq sig'adi */
+.karta-rasm img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Har kategoriya rasmi orqasida o'z rangi */
+.karta-rasm-texnika {
+  background: linear-gradient(135deg, #e3f0ff, #bfd9ff);
+}
+
+.karta-rasm-oziq {
+  background: linear-gradient(135deg, #eaffe3, #c9f2b6);
+}
+
+.karta-rasm-kiyim {
+  background: linear-gradient(135deg, #fff0e0, #ffdcbb);
+}
+
+.karta-rasm-oyinchoq {
+  background: linear-gradient(135deg, #f4e8ff, #ddc4ff);
+}
+
+.karta-nom {
+  margin: 0 0 2px;
+  font-size: 1.05rem;
+}
+
+.karta-kat {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--kul);
+}
+
+.karta-narx {
+  margin: 8px 0 2px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--cherry);
+}
+
+.karta-sotuvchi {
+  margin: 0 0 12px;
+  font-size: 0.8rem;
+  color: var(--kul);
+}
+
+.asosiy-tugma {
+  width: 100%;
+  margin-top: auto;
+  padding: 11px 16px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--oq);
+  background: var(--cherry);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.asosiy-tugma:hover {
+  background: var(--cherry-toq);
+}
+
+.bosh-matn {
+  padding: 20px;
+  text-align: center;
+  color: var(--kul);
+}
+
+/* ===== Sotish formasi ===== */
+.izoh {
+  margin: 0 0 16px;
+  color: var(--kul);
+}
+
+.forma {
+  display: grid;
+  gap: 6px;
+  max-width: 460px;
+  padding: 18px;
+  background: var(--oq);
+  border: 1px solid var(--chiziq);
+  border-radius: var(--radius);
+  box-shadow: var(--soya);
+}
+
+.forma label {
+  margin-top: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.forma input,
+.forma select {
+  padding: 10px 12px;
+  font-size: 1rem;
+  border: 2px solid var(--chiziq);
+  border-radius: 10px;
+  background: var(--fon);
+  color: var(--matn);
+}
+
+.forma input:focus,
+.forma select:focus {
+  outline: none;
+  border-color: var(--cherry);
+}
+
+/* Fayl tanlash maydoni (rasm yuklash) */
+.forma input[type="file"] {
+  padding: 8px;
+  font-size: 0.9rem;
+  background: var(--oq);
+  cursor: pointer;
+}
+
+.forma input[type="file"]::file-selector-button {
+  margin-right: 10px;
+  padding: 8px 12px;
+  font-size: 0.9rem;
+  color: var(--oq);
+  background: var(--cherry);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.kichik-izoh {
+  margin: 0;
+  font-size: 0.8rem;
+}
+
+.forma .asosiy-tugma {
+  margin-top: 16px;
+}
+
+/* ===== Savat paneli ===== */
+.savat-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  width: min(360px, 100%);
+  height: 100%;
+  padding: 18px;
+  background: var(--oq);
+  border-left: 2px solid var(--chiziq);
+  box-shadow: -8px 0 24px rgba(42, 21, 32, 0.15);
+  overflow-y: auto;
+}
+
+.savat-bosh {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.savat-bosh h2 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: var(--cherry);
+}
+
+.yopish-tugma {
+  width: 34px;
+  height: 34px;
+  font-size: 1rem;
+  background: var(--cherry-ochiq);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.savat-royxat {
+  flex: 1;
+  margin: 14px 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+
+.savat-qator {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  background: var(--fon);
+  border-radius: 10px;
+}
+
+.savat-emoji {
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.savat-emoji img {
+  width: 38px;
+  height: 38px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.savat-matn {
+  flex: 1;
+}
+
+.savat-matn strong {
+  display: block;
+  font-size: 0.95rem;
+}
+
+.savat-matn small {
+  color: var(--kul);
+}
+
+.savat-olib-tashlash {
+  padding: 4px 8px;
+  font-size: 0.9rem;
+  background: var(--oq);
+  border: 2px solid var(--chiziq);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.jami {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  font-size: 1.1rem;
+  border-top: 2px dashed var(--chiziq);
+}
+
+.jami strong {
+  color: var(--cherry);
+}
+
+/* ===== Pastki qism va xabar ===== */
+.past {
+  padding: 20px 16px 40px;
+  text-align: center;
+  color: var(--kul);
+  font-size: 0.9rem;
+}
+
+.xabar {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 30;
+  transform: translateX(-50%);
+  padding: 12px 20px;
+  font-weight: 600;
+  color: var(--oq);
+  background: var(--matn);
+  border-radius: 999px;
+  box-shadow: var(--soya);
+}
+
+/* ===== Telefon uchun ===== */
+@media (max-width: 600px) {
+  .menyu {
+    order: 3;
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .savat-tugma {
+    margin-left: auto;
+  }
+
+  .mahsulotlar {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  }
+
+  .karta-rasm {
+    height: 96px;
+    font-size: 2.4rem;
+  }
+}

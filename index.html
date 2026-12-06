@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cherry Shop — online do'kon</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Yuqori qism: logotip, menyu va savat tugmasi -->
+    <header class="bosh">
+      <a class="logo" href="#">🍒 Cherry Shop</a>
+
+      <nav class="menyu">
+        <button class="menyu-tugma faol" data-bolim="xarid" type="button">Sotib olish</button>
+        <button class="menyu-tugma" data-bolim="sotish" type="button">Sotish</button>
+      </nav>
+
+      <button id="savatTugma" class="savat-tugma" type="button">
+        🛒 Savat <span id="savatSoni" class="belgi">0</span>
+      </button>
+    </header>
+
+    <main>
+      <!-- 1. SOTIB OLISH bo'limi -->
+      <section id="xarid" class="bolim">
+        <h1>Nima sotib olamiz?</h1>
+
+        <label for="qidiruv" class="yashirin">Mahsulot qidirish</label>
+        <input
+          id="qidiruv"
+          class="qidiruv"
+          type="search"
+          placeholder="Mahsulot nomini yozing... (masalan: olma)"
+        />
+
+        <!-- Kategoriya (bo'lim) tugmalari -->
+        <div id="kategoriyalar" class="kategoriyalar">
+          <button class="kat-tugma faol" data-kat="hammasi" type="button">Hammasi</button>
+          <button class="kat-tugma" data-kat="texnika" type="button">🔌 Maishiy texnika</button>
+          <button class="kat-tugma" data-kat="oziq" type="button">🍎 Oziq-ovqat</button>
+          <button class="kat-tugma" data-kat="kiyim" type="button">👕 Kiyim-kechak</button>
+          <button class="kat-tugma" data-kat="oyinchoq" type="button">🧸 O'yinchoqlar</button>
+        </div>
+
+        <div id="mahsulotlar" class="mahsulotlar"></div>
+        <p id="topilmadi" class="bosh-matn" hidden>Hech narsa topilmadi 😕 Boshqa so'z bilan qidirib ko'ring.</p>
+      </section>
+
+      <!-- 2. SOTISH bo'limi -->
+      <section id="sotish" class="bolim" hidden>
+        <h1>Mahsulotingizni sotuvga qo'ying</h1>
+        <p class="izoh">Formani to'ldiring — mahsulotingiz ro'yxatning eng boshiga chiqadi.</p>
+
+        <form id="sotishForm" class="forma">
+          <label for="nom">Mahsulot nomi</label>
+          <input id="nom" type="text" maxlength="40" placeholder="Masalan: Stol lampasi" required />
+
+          <label for="kategoriya">Kategoriya</label>
+          <select id="kategoriya" required>
+            <option value="texnika">Maishiy texnika</option>
+            <option value="oziq">Oziq-ovqat</option>
+            <option value="kiyim">Kiyim-kechak</option>
+            <option value="oyinchoq">O'yinchoqlar</option>
+          </select>
+
+          <label for="narx">Narxi (so'm)</label>
+          <input id="narx" type="number" min="1000" step="500" placeholder="50000" required />
+
+          <label for="emoji">Rasm uchun belgi (emoji)</label>
+          <input id="emoji" type="text" maxlength="2" placeholder="🍒" />
+
+          <label for="sotuvchi">Sotuvchi ismi</label>
+          <input id="sotuvchi" type="text" maxlength="20" placeholder="Ismingiz" required />
+
+          <label for="rasm">Mahsulot rasmi (ixtiyoriy)</label>
+          <input id="rasm" type="file" accept="image/*" />
+          <p id="rasmHolati" class="izoh kichik-izoh">Rasm tanlanmasa, emoji ishlatiladi.</p>
+
+          <button class="asosiy-tugma" type="submit">Sotuvga qo'yish</button>
+        </form>
+      </section>
+    </main>
+
+    <footer class="past">
+      <p>🍒 Cherry Shop — sotib oling yoki soting.</p>
+    </footer>
+
+    <!-- Savat paneli (o'ng tomondan chiqadi) -->
+    <aside id="savatPanel" class="savat-panel" hidden>
+      <div class="savat-bosh">
+        <h2>Savatim</h2>
+        <button id="yopish" class="yopish-tugma" type="button" aria-label="Savatni yopish">✕</button>
+      </div>
+
+      <ul id="savatRoyxat" class="savat-royxat"></ul>
+      <p id="savatBosh" class="bosh-matn">Savat hozircha bo'sh 🛒</p>
+
+      <div class="jami">
+        <span>Jami:</span>
+        <strong id="jamiNarx">0 so'm</strong>
+      </div>
+
+      <button id="buyurtma" class="asosiy-tugma" type="button">Buyurtma berish</button>
+    </aside>
+
+    <!-- Kichik xabar (toast) -->
+    <div id="xabar" class="xabar" hidden></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
